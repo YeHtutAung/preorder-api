@@ -39,7 +39,7 @@ public class AdminOrderController {
       @RequestParam(required = false) OrderStatus status,
       Pageable pageable,
       Authentication authentication) {
-    tenantAccessService.requireTenantAdmin(tenantResolver.resolveTenant(tenantSlug).getId(), authentication);
+    tenantAccessService.requireTenantAdmin(tenantResolver.resolveTenant(tenantSlug), authentication);
     return orderService.listOrders(tenantSlug, status, pageable);
   }
 
@@ -48,7 +48,7 @@ public class AdminOrderController {
       @PathVariable UUID orderId,
       @Valid @RequestBody OrderStatusUpdateRequest request,
       Authentication authentication) {
-    tenantAccessService.requireTenantAdmin(tenantResolver.resolveTenant(tenantSlug).getId(), authentication);
+    tenantAccessService.requireTenantAdmin(tenantResolver.resolveTenant(tenantSlug), authentication);
     return orderService.updateOrderStatus(tenantSlug, orderId, request);
   }
 }

@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: preorder-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/preorder_db
+      SPRING_DATASOURCE_USERNAME: preorder
+      SPRING_DATASOURCE_PASSWORD: preorder
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://host.docker.internal:9000
+      APP_CORS_ALLOWED_ORIGINS: http://localhost:3000
+      APP_OWNER_SUBJECTS: ""
+    ports:
+      - "8081:8081"
+
+  db:
+    image: postgres:16-alpine
+    container_name: preorder-db
+    environment:
+      POSTGRES_DB: preorder_db
+      POSTGRES_USER: preorder
+      POSTGRES_PASSWORD: preorder
+    ports:
+      - "5432:5432"
+    volumes:
+      - preorder_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U preorder -d preorder_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  preorder_db_data:

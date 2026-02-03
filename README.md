@@ -36,6 +36,13 @@ $env:APP_OWNER_SUBJECTS='user-sub-1,user-sub-2'
 mvn spring-boot:run
 ```
 
+## Tests
+Requires Docker (Testcontainers starts a PostgreSQL container).
+
+```bash
+mvn test
+```
+
 ## API Docs
 If `springdoc-openapi` is enabled, browse:
 - http://localhost:8081/swagger-ui/index.html

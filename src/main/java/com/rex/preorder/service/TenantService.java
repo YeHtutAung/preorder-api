@@ -33,20 +33,7 @@ public class TenantService {
     TenantEntity tenant = new TenantEntity();
     tenant.setSlug(request.slug());
     tenant.setName(request.name());
-    tenant.setStatus(request.status() == null ? TenantStatus.PENDING : request.status());
-    TenantEntity saved = tenantRepository.save(tenant);
-    logger.info("Created tenant slug={} status={}", saved.getSlug(), saved.getStatus());
-    return saved;
-  }
-
-  public TenantEntity createTenant(String slug, String name, TenantStatus status) {
-    if (tenantRepository.existsBySlug(slug)) {
-      throw new ResponseStatusException(HttpStatus.CONFLICT, "Tenant slug already exists");
-    }
-    TenantEntity tenant = new TenantEntity();
-    tenant.setSlug(slug);
-    tenant.setName(name);
-    tenant.setStatus(status == null ? TenantStatus.PENDING : status);
+    tenant.setStatus(TenantStatus.APPROVED);
     TenantEntity saved = tenantRepository.save(tenant);
     logger.info("Created tenant slug={} status={}", saved.getSlug(), saved.getStatus());
     return saved;

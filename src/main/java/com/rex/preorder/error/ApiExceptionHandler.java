@@ -41,7 +41,9 @@ public class ApiExceptionHandler {
   public ProblemDetail handleStatus(ResponseStatusException ex) {
     HttpStatus status = HttpStatus.resolve(ex.getStatusCode().value());
     ProblemDetail detail = ProblemDetail.forStatus(status == null ? HttpStatus.INTERNAL_SERVER_ERROR : status);
-    detail.setTitle(detail.getStatus() == null ? "Error" : detail.getTitle());
+    if (detail.getTitle() == null) {
+      detail.setTitle("Error");
+    }
     detail.setDetail(ex.getReason());
     detail.setProperty("code", statusCodeToCode(detail.getStatus()));
     return detail;
@@ -65,10 +67,7 @@ public class ApiExceptionHandler {
     return detail;
   }
 
-  private String statusCodeToCode(Integer status) {
-    if (status == null) {
-      return "error";
-    }
+  private String statusCodeToCode(int status) {
     return switch (status) {
       case 400 -> "bad_request";
       case 401 -> "unauthorized";
@@ -79,3 +78,7 @@ public class ApiExceptionHandler {
     };
   }
 }
+
+
+
+

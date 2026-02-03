@@ -37,7 +37,7 @@ public class AdminProductController {
       @Valid @RequestBody ProductCreateRequest request,
       Authentication authentication) {
     TenantEntity tenant = tenantResolver.resolveTenant(tenantSlug);
-    tenantAccessService.requireTenantAdmin(tenant.getId(), authentication);
+    tenantAccessService.requireTenantAdmin(tenant, authentication);
     return productService.createProduct(tenant, request);
   }
 
@@ -47,7 +47,7 @@ public class AdminProductController {
       @Valid @RequestBody ProductUpdateRequest request,
       Authentication authentication) {
     TenantEntity tenant = tenantResolver.resolveTenant(tenantSlug);
-    tenantAccessService.requireTenantAdmin(tenant.getId(), authentication);
+    tenantAccessService.requireTenantAdmin(tenant, authentication);
     return productService.updateProduct(tenant, productId, request);
   }
 }
